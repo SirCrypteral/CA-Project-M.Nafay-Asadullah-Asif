@@ -1,0 +1,75 @@
+0000  20000113  main:          addi sp, zero, STACK_TOP
+0004  20000A93                 addi s5, zero, LED_PORT
+0008  30000B13                 addi s6, zero, SW_PORT
+000C  00F00B93                 addi s7, zero, 15
+0010  00008C37                 lui  s8, 8
+0014  10100413                 addi s0, zero, 0x101
+0018  20200493                 addi s1, zero, 0x202
+001C  30300913                 addi s2, zero, 0x303
+0020  40400993                 addi s3, zero, 0x404
+0024  50500A13                 addi s4, zero, 0x505
+0028  000AA023  idle:          sw   zero, 0(s5)
+002C  000B2303  wait_start:    lw   t1, 0(s6)
+0030  018373B3                 and  t2, t1, s8
+0034  FE038CE3                 beq  t2, zero, wait_start
+0038  01737533                 and  a0, t1, s7
+003C  00400E13                 addi t3, zero, 4
+0040  01C355B3                 srl  a1, t1, t3
+0044  0175F5B3                 and  a1, a1, s7
+0048  00800E13                 addi t3, zero, 8
+004C  01C35633                 srl  a2, t1, t3
+0050  01767633                 and  a2, a2, s7
+0054  00061463                 bne  a2, zero, n_ok
+0058  00100613                 addi a2, zero, 1
+005C  024000EF  n_ok:          jal  ra, run_sequence
+0060  00400593                 addi a1, zero, 4
+0064  08C000EF                 jal  ra, show_value
+0068  0000A537                 lui  a0, PAT_HI
+006C  5A556513                 ori  a0, a0, PAT_LO
+0070  5A556513                 ori  a0, a0, PAT_LO
+0074  00200593                 addi a1, zero, 2
+0078  078000EF                 jal  ra, show_value
+007C  FADFF06F                 j    idle
+0080  FE810113  run_sequence:  addi sp, sp, -24
+0084  00112A23                 sw   ra, 20(sp)
+0088  00812823                 sw   s0, 16(sp)
+008C  00912623                 sw   s1, 12(sp)
+0090  01212423                 sw   s2, 8(sp)
+0094  01312223                 sw   s3, 4(sp)
+0098  01412023                 sw   s4, 0(sp)
+009C  00050413                 mv   s0, a0
+00A0  00058493                 mv   s1, a1
+00A4  00060913                 mv   s2, a2
+00A8  00000993                 addi s3, zero, 0
+00AC  00000A13                 addi s4, zero, 0
+00B0  00040513  rs_loop:       mv   a0, s0
+00B4  00100593                 addi a1, zero, 1
+00B8  038000EF                 jal  ra, show_value
+00BC  008A0A33                 add  s4, s4, s0
+00C0  00940433                 add  s0, s0, s1
+00C4  00198993                 addi s3, s3, 1
+00C8  FF29C4E3                 blt  s3, s2, rs_loop
+00CC  000A0513                 mv   a0, s4
+00D0  00012A03                 lw   s4, 0(sp)
+00D4  00412983                 lw   s3, 4(sp)
+00D8  00812903                 lw   s2, 8(sp)
+00DC  00C12483                 lw   s1, 12(sp)
+00E0  01012403                 lw   s0, 16(sp)
+00E4  01412083                 lw   ra, 20(sp)
+00E8  01810113                 addi sp, sp, 24
+00EC  00008067                 ret
+00F0  FFC10113  show_value:    addi sp, sp, -4
+00F4  00112023                 sw   ra, 0(sp)
+00F8  20000313                 addi t1, zero, LED_PORT
+00FC  00A32023                 sw   a0, 0(t1)
+0100  018000EF  sv_wait:       jal  ra, delay
+0104  FFF58593                 addi a1, a1, -1
+0108  FE059CE3                 bne  a1, zero, sv_wait
+010C  00012083                 lw   ra, 0(sp)
+0110  00410113                 addi sp, sp, 4
+0114  00008067                 ret
+0118  000002B7  delay:         lui  t0, DLY_HI
+011C  0032E293                 ori  t0, t0, DLY_LO
+0120  FFF28293  dl_loop:       addi t0, t0, -1
+0124  FE029EE3                 bne  t0, zero, dl_loop
+0128  00008067                 ret

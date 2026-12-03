@@ -1,0 +1,18 @@
+0000  30000493                 addi s1, zero, 768
+0004  20000913                 addi s2, zero, 512
+0008  00092023  input_wait:    sw   zero, 0(s2)
+000C  0004A503  wait_loop:     lw   a0, 0(s1)
+0010  FE050EE3                 beq  a0, zero, wait_loop
+0014  00A92023                 sw   a0, 0(s2)
+0018  FE0508E3  count_loop:    beq  a0, zero, input_wait
+001C  14D00393                 addi t2, zero, OUTER_CNT
+0020  3E800313  outer:         outer:  addi t1, zero, INNER_CNT
+0024  FFF30313  inner:         inner:  addi t1, t1, -1
+0028  00030463                 beq  t1, zero, inner_done
+002C  FE000CE3                 beq  zero, zero, inner
+0030  FFF38393  inner_done:    addi t2, t2, -1
+0034  00038463                 beq  t2, zero, delay_done
+0038  FE0004E3                 beq  zero, zero, outer
+003C  FFF50513  delay_done:    addi a0, a0, -1
+0040  00A92023                 sw   a0, 0(s2)
+0044  FC000AE3                 beq  zero, zero, count_loop

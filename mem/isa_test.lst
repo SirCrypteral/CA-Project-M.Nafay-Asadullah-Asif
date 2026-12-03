@@ -1,0 +1,72 @@
+0000  00000513                 addi x10, x0, 0
+0004  00000593                 addi x11, x0, 0
+0008  123452B7                 lui  x5, 0x12345
+000C  6782E313                 ori  x6, x5, 0x678
+0010  FFFFF3B7                 lui  x7, 0xFFFFF
+0014  FFF06E13                 ori  x28, x0, -1
+0018  0FF3EE93                 ori  x29, x7, 0x0FF
+001C  0F036F13                 ori  x30, x6, 0x0F0
+0020  FFB00613                 addi x12, x0, -5
+0024  00300693                 addi x13, x0, 3
+0028  00D64663                 blt  x12, x13, b1
+002C  00100593                 addi x11, x0, 1
+0030  0E40006F                 j    done
+0034  00150513  b1:            b1:     addi x10, x10, 1
+0038  0CC6CC63                 blt  x13, x12, bad
+003C  00150513                 addi x10, x10, 1
+0040  0CD6C863                 blt  x13, x13, bad
+0044  00150513                 addi x10, x10, 1
+0048  00D3C663                 blt  x7, x13, b2
+004C  00200593                 addi x11, x0, 2
+0050  0C40006F                 j    done
+0054  00150513  b2:            b2:     addi x10, x10, 1
+0058  FFE00713                 addi x14, x0, -2
+005C  00E64663                 blt  x12, x14, b3
+0060  00300593                 addi x11, x0, 3
+0064  0B00006F                 j    done
+0068  00150513  b3:            b3:     addi x10, x10, 1
+006C  00C6D663                 bge  x13, x12, c1
+0070  00400593                 addi x11, x0, 4
+0074  0A00006F                 j    done
+0078  00150513  c1:            c1:     addi x10, x10, 1
+007C  08D65A63                 bge  x12, x13, bad
+0080  00150513                 addi x10, x10, 1
+0084  00D6D663                 bge  x13, x13, c2
+0088  00500593                 addi x11, x0, 5
+008C  0880006F                 j    done
+0090  00150513  c2:            c2:     addi x10, x10, 1
+0094  00D61663                 bne  x12, x13, d1
+0098  00600593                 addi x11, x0, 6
+009C  0780006F                 j    done
+00A0  00150513  d1:            d1:     addi x10, x10, 1
+00A4  06D69663                 bne  x13, x13, bad
+00A8  00150513                 addi x10, x10, 1
+00AC  06C000EF  call_site:     jal  x1, func
+00B0  00150513  ret_pt:        ret_pt: addi x10, x10, 1
+00B4  00C0096F                 jal  x18, over
+00B8  00150513  tgt:           tgt:    addi x10, x10, 1
+00BC  00C0006F                 j    after_jalr
+00C0  00190993  over:          over:   addi x19, x18, 1
+00C4  00098A67                 jalr x20, 0(x19)
+00C8  00000A93  after_jalr:    addi x21, x0, 0
+00CC  00500B13                 addi x22, x0, 5
+00D0  016A8AB3  sum_lp:        sum_lp: add  x21, x21, x22
+00D4  FFFB0B13                 addi x22, x22, -1
+00D8  FE0B1CE3                 bne  x22, x0, sum_lp
+00DC  FF1A8C93                 addi x25, x21, -15
+00E0  020C9863                 bne  x25, x0, bad
+00E4  00150513                 addi x10, x10, 1
+00E8  20000113                 addi x2, x0, 512
+00EC  06F00B93                 addi x23, x0, 111
+00F0  FFC10113                 addi x2, x2, -4
+00F4  01712023                 sw   x23, 0(x2)
+00F8  00012C03                 lw   x24, 0(x2)
+00FC  00410113                 addi x2, x2, 4
+0100  F91C0C93                 addi x25, x24, -111
+0104  000C9663                 bne  x25, x0, bad
+0108  00150513                 addi x10, x10, 1
+010C  0080006F                 j    done
+0110  06300593  bad:           bad:    addi x11, x0, 99
+0114  00000063  done:          done:   beq  x0, x0, done
+0118  05500793  func:          func:   addi x15, x0, 0x55
+011C  00008067                 jalr x0, 0(x1)

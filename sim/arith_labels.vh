@@ -1,0 +1,10 @@
+localparam [31:0] L_main = 32'h00000000;
+localparam [31:0] L_idle = 32'h00000028;
+localparam [31:0] L_wait_start = 32'h0000002C;
+localparam [31:0] L_n_ok = 32'h0000005C;
+localparam [31:0] L_run_sequence = 32'h00000080;
+localparam [31:0] L_rs_loop = 32'h000000B0;
+localparam [31:0] L_show_value = 32'h000000F0;
+localparam [31:0] L_sv_wait = 32'h00000100;
+localparam [31:0] L_delay = 32'h00000118;
+localparam [31:0] L_dl_loop = 32'h00000120;

@@ -1,0 +1,15 @@
+localparam [31:0] L_b1 = 32'h00000034;
+localparam [31:0] L_b2 = 32'h00000054;
+localparam [31:0] L_b3 = 32'h00000068;
+localparam [31:0] L_c1 = 32'h00000078;
+localparam [31:0] L_c2 = 32'h00000090;
+localparam [31:0] L_d1 = 32'h000000A0;
+localparam [31:0] L_call_site = 32'h000000AC;
+localparam [31:0] L_ret_pt = 32'h000000B0;
+localparam [31:0] L_tgt = 32'h000000B8;
+localparam [31:0] L_over = 32'h000000C0;
+localparam [31:0] L_after_jalr = 32'h000000C8;
+localparam [31:0] L_sum_lp = 32'h000000D0;
+localparam [31:0] L_bad = 32'h00000110;
+localparam [31:0] L_done = 32'h00000114;
+localparam [31:0] L_func = 32'h00000118;

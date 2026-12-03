@@ -1,0 +1,37 @@
+0000  20000113  main:          addi sp, zero, STACK_TOP
+0004  20000913                 addi s2, zero, LED_PORT
+0008  30000993                 addi s3, zero, SW_PORT
+000C  01800A13                 addi s4, zero, MAXN
+0010  0009A503  loop:          lw   a0, 0(s3)
+0014  00AA5463                 bge  s4, a0, n_ok
+0018  000A0513                 mv   a0, s4
+001C  00A92023  n_ok:          sw   a0, 0(s2)
+0020  018000EF                 jal  ra, delay
+0024  028000EF                 jal  ra, fib
+0028  00A92023                 sw   a0, 0(s2)
+002C  00C000EF                 jal  ra, delay
+0030  008000EF                 jal  ra, delay
+0034  FDDFF06F                 j    loop
+0038  0007A2B7  delay:         lui  t0, DLY_HI
+003C  1202E293                 ori  t0, t0, DLY_LO
+0040  FFF28293  dl_loop:       addi t0, t0, -1
+0044  FE029EE3                 bne  t0, zero, dl_loop
+0048  00008067                 ret
+004C  FF410113  fib:           addi sp, sp, -12
+0050  00112423                 sw   ra, 8(sp)
+0054  00812223                 sw   s0, 4(sp)
+0058  00912023                 sw   s1, 0(sp)
+005C  00200293                 addi t0, zero, 2
+0060  02554063                 blt  a0, t0, fib_ret
+0064  00050413                 mv   s0, a0
+0068  FFF40513                 addi a0, s0, -1
+006C  FE1FF0EF                 jal  ra, fib
+0070  00050493                 mv   s1, a0
+0074  FFE40513                 addi a0, s0, -2
+0078  FD5FF0EF                 jal  ra, fib
+007C  00950533                 add  a0, a0, s1
+0080  00012483  fib_ret:       lw   s1, 0(sp)
+0084  00412403                 lw   s0, 4(sp)
+0088  00812083                 lw   ra, 8(sp)
+008C  00C10113                 addi sp, sp, 12
+0090  00008067                 ret
